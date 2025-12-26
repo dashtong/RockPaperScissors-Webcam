@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock-Paper-Scissors | AI Game</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Rock-Paper-Scissors</h1>
+      <p>Show rock to start the game. AI plays instantly!</p>
+    </header>
+
+    <main class="game-container">
+      <div class="camera-section">
+        <div class="video-wrapper">
+          <video id="video" class="video" autoplay playsinline muted></video>
+          <canvas id="overlay" class="overlay"></canvas>
+        </div>
+        
+        <div class="camera-controls">
+          <button id="btnToggle" class="btn btn-primary">Start</button>
+        </div>
+      </div>
+
+      <div class="game-board">
+        <div class="moves-display">
+          <div class="moves-container">
+            <div class="player-side">
+              <div class="label">Your Move</div>
+              <div id="userMove" class="move-display">—</div>
+              <div id="userConfidence" class="confidence">—</div>
+            </div>
+
+            <div class="ai-side">
+              <div class="label">AI Move</div>
+              <div id="computerMove" class="move-display">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-display">
+          <div id="resultText" class="result-text"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" crossorigin="anonymous"></script>
+
+    <script src="./game-logic.js"></script>
+    <script src="./camera-handler.js"></script>
+    <script src="./mediapipe-handler.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
